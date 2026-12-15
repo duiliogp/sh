@@ -101,12 +101,6 @@ sudo systemctl enable jellyfin
 
 
 
-
-
-
-
-
-
 ### PostgresSQL
 ```
 # Connection
@@ -117,5 +111,16 @@ psql -h localhost -p 5432 -U postgres -d postgres
 
 # query the list of databases
 SELECT datname FROM pg_database;
+```
+
+
+### Prisma
+```
+cd ~/webserver/sites/prisma
+git -C app pull --ff-only
+docker compose --profile ferramentas build
+docker compose run --rm prisma-ferramentas npm run db:migrar
+docker compose up -d
+docker compose ps
 ```
 
